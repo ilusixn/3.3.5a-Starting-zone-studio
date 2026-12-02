@@ -8,7 +8,7 @@
 
 ## In progress
 
-The structural ADT writer now includes MCIN and world-space chunk positions, and the SQL export uses those axes. A 12340 client still has not loaded a tile.
+The structural ADT writer includes MCIN and world-space chunk positions. The client folder also gets a Map.dbc row and AreaTable rows. A 12340 client still has not loaded any of it.
 
 ## Broken
 

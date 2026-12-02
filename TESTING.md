@@ -14,6 +14,7 @@ Covered:
 - ADT height round-trip, MCIN offsets, world-space chunk positions, WDT tile flags, WDL tile count, and the 128-byte MCNK header (the writer raises otherwise).
 - Spawn SQL uses world coordinates, and the Orgrimmar teleport stays on the stored game_tele point.
 - ChrRaces reader refusal when the record is not 264 bytes.
+- Map.dbc is 264 bytes / 66 fields and AreaTable.dbc is 144 bytes / 36 fields, with the Horde faction mask, a sub-area parent, entrance map -1, and loading screen 0.
 - Snapshot rollback.
 - Importer retention of an unknown extension.
 - Full generation with an empty catalog: enemy selection fails, appearance stays `manual_review`, in-game stays `not_started`.

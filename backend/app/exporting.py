@@ -25,6 +25,7 @@ from .constants import (
     SMART_TARGET_ACTION_INVOKER,
     UNIT_FLAG2_MIRROR_IMAGE,
 )
+from .dbc import area_rows, write_area_dbc, write_map_dbc
 from .mapfmt import design_to_world, write_flat_adt, write_wdl_from_heights, write_wdt
 from .schemas_ac import AC_COLUMNS, require_columns
 from .wzsp import Project
@@ -149,17 +150,40 @@ def write_client(project: Project, folder: Path) -> list[str]:
                 tiles.append((tx, ty, heights[8][8]))
     (world / f"{name}.wdt").write_bytes(write_wdt([(t[0], t[1]) for t in tiles]))
     (world / f"{name}.wdl").write_bytes(write_wdl_from_heights(tiles))
+    notes = [
+        "These ADT, WDT and WDL files were written by World Zone Studio's structural writer.",
+        "Each ADT has an MCIN table whose offsets point at the 256 MCNK chunks, and each chunk",
+        "stores its height in the middle position float. No 3.3.5.12340 client has loaded them.",
+        "SQL spawns use the same world axes: design (0, 0) is the northwest corner of tile 0,0.",
+        "These files are not an MPQ patch. Custom race models and baked displays are separate.",
+        f"Map directory name: {name}.",
+    ]
+    if project.map.map_id is None:
+        notes.append("Map.dbc was not written. The project has no numeric map id.")
+    else:
+        dbc = folder / "DBFilesClient"
+        dbc.mkdir(parents=True, exist_ok=True)
+        zone = project.map.zone_id or project.map.area_id or 0
+        display = project.name or name
+        (dbc / "Map.dbc").write_bytes(write_map_dbc(project.map.map_id, name, display, zone))
+        notes.append(
+            f"DBFilesClient/Map.dbc has one row for map {project.map.map_id}, directory {name}. "
+            "The loading screen id is 0, so the client still needs a LoadingScreens.dbc id before this row is finished. "
+            "The expansion field is 2 (Wrath). The entrance map is -1."
+        )
+        rows = area_rows(project)
+        if rows:
+            (dbc / "AreaTable.dbc").write_bytes(write_area_dbc(rows))
+            bits = ", ".join(str(row[0]) for row in rows)
+            notes.append(
+                f"DBFilesClient/AreaTable.dbc uses area bits {bits}, the same numbers as the area ids. "
+                "Each bit has to be free in the client's existing AreaTable, and a bit above 4095 is unreliable on 3.3.5. "
+                "Sound, music, liquid and light ids are 0."
+            )
+        else:
+            notes.append("AreaTable.dbc was not written. Set a zone id or an area id first.")
     note = folder / "CLIENT_README.txt"
-    note.write_text(
-        "These ADT, WDT and WDL files were written by World Zone Studio's structural writer.\n"
-        "Each ADT has an MCIN table whose offsets point at the 256 MCNK chunks, and each chunk\n"
-        "stores its height in the middle position float. No 3.3.5.12340 client has loaded them.\n"
-        "SQL spawns use the same world axes: design (0, 0) is the northwest corner of tile 0,0.\n"
-        "They are not an MPQ patch. Custom race models, DBC edits and baked displays are separate\n"
-        "and are not generated here.\n"
-        f"Map directory name: {name}. This name is not a map id. Map.dbc still has to list the id you set.\n",
-        encoding="utf-8",
-    )
+    note.write_text("\n".join(notes) + "\n", encoding="utf-8")
     return [str(path.relative_to(folder)) for path in folder.rglob("*") if path.is_file()]
 
 

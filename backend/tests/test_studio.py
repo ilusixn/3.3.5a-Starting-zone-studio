@@ -4,8 +4,8 @@ from pathlib import Path
 import pytest
 
 from app.appearance import encode, load_adapter
-from app.dbc import read_chrraces
-from app.exporting import build
+from app.dbc import _string, read_chrraces, read_wdbc
+from app.exporting import build, write_client
 from app.importer import import_tree
 from app.mapfmt import (
     CHUNKSIZE,
@@ -95,6 +95,42 @@ def test_adt_wdt_wdl_roundtrip():
     wdl = read_wdl(write_wdl_from_heights([(2, 3, 12)]), "m.wdl")
     assert wdl.version == 18
     assert wdl.tiles == 1
+
+
+def test_map_and_area_dbc_match_335_layouts(tmp_path: Path):
+    project = _project(tmp_path)
+    project.map.area_id = 9011
+    files = write_client(project, tmp_path / "client")
+    assert "DBFilesClient/Map.dbc" in files
+    assert "DBFilesClient/AreaTable.dbc" in files
+    maps = read_wdbc(tmp_path / "client" / "DBFilesClient" / "Map.dbc")
+    assert maps["ok"] is True
+    assert maps["fields"] == 66
+    assert maps["record_size"] == 264
+    record = maps["records"][0]
+    words = struct.unpack("<66I", record)
+    assert words[0] == 901
+    assert words[22] == 1
+    assert words[57] == 0
+    assert words[63] == 2
+    assert _string(maps["strings"], words[1]) == "TideTest"
+    assert _string(maps["strings"], words[5]) == "Tide test"
+    assert struct.unpack_from("<f", record, 58 * 4)[0] == pytest.approx(1.0)
+    assert struct.unpack_from("<i", record, 59 * 4)[0] == -1
+    assert struct.unpack_from("<i", record, 62 * 4)[0] == -1
+    areas = read_wdbc(tmp_path / "client" / "DBFilesClient" / "AreaTable.dbc")
+    assert areas["fields"] == 36
+    assert areas["record_size"] == 144
+    ids = [struct.unpack_from("<I", row, 0)[0] for row in areas["records"]]
+    assert ids == [1, 9011]
+    sub = areas["records"][1]
+    assert struct.unpack_from("<I", sub, 8)[0] == 1
+    assert struct.unpack_from("<I", sub, 12)[0] == 9011
+    assert struct.unpack_from("<I", areas["records"][0], 28 * 4)[0] == 4
+    assert struct.unpack_from("<f", sub, 33 * 4)[0] == pytest.approx(-500.0)
+    readme = (tmp_path / "client" / "CLIENT_README.txt").read_text(encoding="utf-8")
+    assert "4095" in readme
+    assert "loading screen id is 0" in readme
 
 
 def test_chrraces_rejects_unexpected_record_size(tmp_path: Path):

@@ -286,7 +286,9 @@ def _database(project: Project):
 
 def _client(project: Project):
     return "manual_review", [
-        "Client files are not a finished patch. Custom-race models have to already be on the client. "
+        "Client files include structural tiles plus one Map.dbc row and AreaTable rows when ids are set. "
+        "No 12340 client has loaded them. The Map.dbc loading screen id is 0. "
+        "Custom-race models have to already be on the client. "
         "Baking CreatureDisplayInfo rows requires the Dev Menu bake tool, a client Data folder and the world database."
     ]
 

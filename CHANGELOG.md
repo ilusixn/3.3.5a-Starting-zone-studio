@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2
+
+- A new map export writes `DBFilesClient/Map.dbc` and `DBFilesClient/AreaTable.dbc` using the 3.3.5 field counts. Loading screen, sound, music, liquid and light ids stay 0. The area bit is the area id, and the readme says it has to be free.
+
 ## 0.1.1
 
 - ADT tiles now carry an MCIN index and store chunk height in the middle position float, with horizontal position in 3.3.5 world space.
