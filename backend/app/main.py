@@ -12,7 +12,6 @@ import uuid
 from pathlib import Path
 
 from fastapi import FastAPI, File, HTTPException, UploadFile
-from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
@@ -45,12 +44,6 @@ DATA = ROOT / "data"
 DIST = ROOT / "frontend" / "dist"
 
 app = FastAPI(title="World Zone Studio")
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["*"],
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
 store = Store(DATA)
 store.save_library(seed_library(store.load_library()))
 
@@ -161,7 +154,7 @@ def patch_race(body: RacePatch):
 
 @app.post("/api/library/dbc")
 async def import_dbc(kind: str, file: UploadFile = File(...)):
-    target = DATA / "imports" / (file.filename or "upload.dbc")
+    target = DATA / "imports" / Path(file.filename or "upload.dbc").name
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_bytes(await file.read())
     if kind == "chrraces":
@@ -362,7 +355,7 @@ async def import_files(project_id: str, file: UploadFile = File(...)):
     project = _project(project_id)
     folder = store.project_dir(project_id) / "imports" / "upload"
     folder.mkdir(parents=True, exist_ok=True)
-    target = folder / (file.filename or "upload.bin")
+    target = folder / Path(file.filename or "upload.bin").name
     target.write_bytes(await file.read())
     import_tree(project, target, store.project_dir(project_id) / "imports" / "originals")
     if any(item.get("table") == "CharSections" and item.get("rows") for item in project.import_report.get("dbc", [])):
