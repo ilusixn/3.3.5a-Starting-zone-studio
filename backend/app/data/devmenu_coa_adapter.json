@@ -1,0 +1,2097 @@
+{
+  "source": "ilusixn/ilusixn-dev-menu",
+  "path": "client/DevMenu/DevMenu_CoA.lua",
+  "commit": "66feceeaa14fb1d4668c97a7185174a391b99a8c",
+  "license_note": "ilusixn-dev-menu publishes no SPDX license. This file stores the adapter option table (field, count, factor, label) required to encode looks the same way DevMenu_CoA.lua does. The Lua source is not included.",
+  "races": {
+    "21": {
+      "0": [
+        {
+          "field": 0,
+          "count": 25,
+          "factor": 1,
+          "label": "Skin"
+        },
+        {
+          "field": 2,
+          "count": 5,
+          "factor": 1,
+          "label": "Hair style"
+        },
+        {
+          "field": 3,
+          "count": 15,
+          "factor": 1,
+          "label": "Hair color"
+        },
+        {
+          "field": 4,
+          "count": 96,
+          "factor": 1,
+          "label": "Facial hair"
+        }
+      ],
+      "1": [
+        {
+          "field": 0,
+          "count": 255,
+          "factor": 1,
+          "label": "Skin"
+        },
+        {
+          "field": 2,
+          "count": 5,
+          "factor": 1,
+          "label": "Hair style"
+        },
+        {
+          "field": 3,
+          "count": 80,
+          "factor": 1,
+          "label": "Hair color"
+        },
+        {
+          "field": 4,
+          "count": 240,
+          "factor": 1,
+          "label": "Facial hair"
+        }
+      ]
+    },
+    "66": {
+      "0": [
+        {
+          "field": 1,
+          "count": 5,
+          "factor": 1,
+          "label": "Face"
+        },
+        {
+          "field": 0,
+          "count": 9,
+          "factor": 1,
+          "label": "Skin Color"
+        },
+        {
+          "field": 2,
+          "count": 10,
+          "factor": 1,
+          "label": "Horn Style"
+        },
+        {
+          "field": 2,
+          "count": 2,
+          "factor": 90,
+          "label": "Horn Markings"
+        },
+        {
+          "field": 2,
+          "count": 9,
+          "factor": 10,
+          "label": "Beard"
+        },
+        {
+          "field": 1,
+          "count": 9,
+          "factor": 5,
+          "label": "Hair"
+        },
+        {
+          "field": 0,
+          "count": 26,
+          "factor": 9,
+          "label": "Eye Color"
+        },
+        {
+          "field": 3,
+          "count": 4,
+          "factor": 64,
+          "label": "Body Paint"
+        },
+        {
+          "field": 5,
+          "count": 3,
+          "factor": 1,
+          "label": "Body Paint Color"
+        },
+        {
+          "field": 3,
+          "count": 8,
+          "factor": 1,
+          "label": "Foremane"
+        },
+        {
+          "field": 1,
+          "count": 5,
+          "factor": 45,
+          "label": "Nose Piercing"
+        },
+        {
+          "field": 5,
+          "count": 3,
+          "factor": 3,
+          "label": "Headdress"
+        },
+        {
+          "field": 4,
+          "count": 4,
+          "factor": 1,
+          "label": "Horn Wraps"
+        },
+        {
+          "field": 3,
+          "count": 8,
+          "factor": 8,
+          "label": "Horn Decoration"
+        },
+        {
+          "field": 4,
+          "count": 4,
+          "factor": 4,
+          "label": "Tail Decoration"
+        },
+        {
+          "field": 5,
+          "count": 3,
+          "factor": 9,
+          "label": "Tail"
+        },
+        {
+          "field": 5,
+          "count": 1,
+          "factor": 1,
+          "label": "Jewelry Color"
+        },
+        {
+          "field": 5,
+          "count": 3,
+          "factor": 27,
+          "label": "Feather"
+        },
+        {
+          "field": 4,
+          "count": 4,
+          "factor": 16,
+          "label": "Horn Color"
+        },
+        {
+          "field": 4,
+          "count": 4,
+          "factor": 64,
+          "label": "Eyesight"
+        },
+        {
+          "field": 5,
+          "count": 3,
+          "factor": 81,
+          "label": "Eye Style"
+        }
+      ],
+      "1": [
+        {
+          "field": 1,
+          "count": 4,
+          "factor": 1,
+          "label": "Face"
+        },
+        {
+          "field": 0,
+          "count": 9,
+          "factor": 1,
+          "label": "Skin Color"
+        },
+        {
+          "field": 2,
+          "count": 9,
+          "factor": 1,
+          "label": "Hair"
+        },
+        {
+          "field": 0,
+          "count": 26,
+          "factor": 9,
+          "label": "Eye Color"
+        },
+        {
+          "field": 2,
+          "count": 9,
+          "factor": 9,
+          "label": "Horn Style"
+        },
+        {
+          "field": 5,
+          "count": 2,
+          "factor": 3,
+          "label": "Horn Markings"
+        },
+        {
+          "field": 3,
+          "count": 7,
+          "factor": 1,
+          "label": "Foremane"
+        },
+        {
+          "field": 3,
+          "count": 5,
+          "factor": 7,
+          "label": "Earrings"
+        },
+        {
+          "field": 1,
+          "count": 4,
+          "factor": 4,
+          "label": "Body Paint"
+        },
+        {
+          "field": 2,
+          "count": 3,
+          "factor": 81,
+          "label": "Body Paint Color"
+        },
+        {
+          "field": 5,
+          "count": 2,
+          "factor": 6,
+          "label": "Feather"
+        },
+        {
+          "field": 1,
+          "count": 4,
+          "factor": 16,
+          "label": "Hair Decoration"
+        },
+        {
+          "field": 5,
+          "count": 1,
+          "factor": 1,
+          "label": "Jewelry Color"
+        },
+        {
+          "field": 1,
+          "count": 4,
+          "factor": 64,
+          "label": "Nose Piercing"
+        },
+        {
+          "field": 4,
+          "count": 3,
+          "factor": 64,
+          "label": "Headdress"
+        },
+        {
+          "field": 5,
+          "count": 2,
+          "factor": 12,
+          "label": "Horn Wraps"
+        },
+        {
+          "field": 5,
+          "count": 2,
+          "factor": 24,
+          "label": "Horn Decoration"
+        },
+        {
+          "field": 4,
+          "count": 4,
+          "factor": 1,
+          "label": "Horn Color"
+        },
+        {
+          "field": 5,
+          "count": 2,
+          "factor": 48,
+          "label": "Tail"
+        },
+        {
+          "field": 3,
+          "count": 5,
+          "factor": 35,
+          "label": "Tail Decoration"
+        },
+        {
+          "field": 4,
+          "count": 4,
+          "factor": 4,
+          "label": "Necklace"
+        },
+        {
+          "field": 4,
+          "count": 4,
+          "factor": 16,
+          "label": "Eyesight"
+        },
+        {
+          "field": 5,
+          "count": 3,
+          "factor": 1,
+          "label": "Eye Style"
+        }
+      ]
+    },
+    "68": {
+      "0": [
+        {
+          "field": 0,
+          "count": 14,
+          "factor": 1,
+          "label": "Skin Color"
+        },
+        {
+          "field": 1,
+          "count": 10,
+          "factor": 1,
+          "label": "Face"
+        },
+        {
+          "field": 2,
+          "count": 11,
+          "factor": 1,
+          "label": "Hair Style"
+        },
+        {
+          "field": 3,
+          "count": 14,
+          "factor": 1,
+          "label": "Hair Color"
+        },
+        {
+          "field": 4,
+          "count": 11,
+          "factor": 1,
+          "label": "Beard Style"
+        },
+        {
+          "field": 0,
+          "count": 14,
+          "factor": 14,
+          "label": "Gem Color"
+        },
+        {
+          "field": 3,
+          "count": 14,
+          "factor": 14,
+          "label": "Eye Color"
+        },
+        {
+          "field": 1,
+          "count": 4,
+          "factor": 10,
+          "label": "Eyesight"
+        },
+        {
+          "field": 1,
+          "count": 2,
+          "factor": 40,
+          "label": "Eyebrows"
+        },
+        {
+          "field": 5,
+          "count": 2,
+          "factor": 25,
+          "label": "Belt"
+        },
+        {
+          "field": 2,
+          "count": 5,
+          "factor": 11,
+          "label": "Right Shoulder"
+        },
+        {
+          "field": 4,
+          "count": 5,
+          "factor": 11,
+          "label": "Left Shoulder"
+        },
+        {
+          "field": 2,
+          "count": 3,
+          "factor": 55,
+          "label": "Torso"
+        },
+        {
+          "field": 5,
+          "count": 5,
+          "factor": 1,
+          "label": "Arms"
+        },
+        {
+          "field": 4,
+          "count": 3,
+          "factor": 55,
+          "label": "Legs"
+        },
+        {
+          "field": 5,
+          "count": 5,
+          "factor": 5,
+          "label": "Hands"
+        }
+      ],
+      "1": [
+        {
+          "field": 0,
+          "count": 14,
+          "factor": 1,
+          "label": "Skin Color"
+        },
+        {
+          "field": 1,
+          "count": 10,
+          "factor": 1,
+          "label": "Face"
+        },
+        {
+          "field": 2,
+          "count": 11,
+          "factor": 1,
+          "label": "Hair Style"
+        },
+        {
+          "field": 3,
+          "count": 14,
+          "factor": 1,
+          "label": "Hair Color"
+        },
+        {
+          "field": 4,
+          "count": 11,
+          "factor": 1,
+          "label": "Beard Style"
+        },
+        {
+          "field": 0,
+          "count": 14,
+          "factor": 14,
+          "label": "Gem Color"
+        },
+        {
+          "field": 3,
+          "count": 14,
+          "factor": 14,
+          "label": "Eye Color"
+        },
+        {
+          "field": 1,
+          "count": 4,
+          "factor": 10,
+          "label": "Eyesight"
+        },
+        {
+          "field": 1,
+          "count": 2,
+          "factor": 40,
+          "label": "Eyebrows"
+        },
+        {
+          "field": 5,
+          "count": 2,
+          "factor": 16,
+          "label": "Belt"
+        },
+        {
+          "field": 2,
+          "count": 5,
+          "factor": 11,
+          "label": "Right Shoulder"
+        },
+        {
+          "field": 4,
+          "count": 5,
+          "factor": 11,
+          "label": "Left Shoulder"
+        },
+        {
+          "field": 2,
+          "count": 3,
+          "factor": 55,
+          "label": "Torso"
+        },
+        {
+          "field": 5,
+          "count": 4,
+          "factor": 1,
+          "label": "Arms"
+        },
+        {
+          "field": 4,
+          "count": 3,
+          "factor": 55,
+          "label": "Legs"
+        },
+        {
+          "field": 5,
+          "count": 4,
+          "factor": 4,
+          "label": "Hands"
+        }
+      ]
+    },
+    "69": {
+      "0": [
+        {
+          "field": 0,
+          "count": 14,
+          "factor": 1,
+          "label": "Skin Color"
+        },
+        {
+          "field": 1,
+          "count": 10,
+          "factor": 1,
+          "label": "Face"
+        },
+        {
+          "field": 2,
+          "count": 11,
+          "factor": 1,
+          "label": "Hair Style"
+        },
+        {
+          "field": 3,
+          "count": 14,
+          "factor": 1,
+          "label": "Hair Color"
+        },
+        {
+          "field": 4,
+          "count": 11,
+          "factor": 1,
+          "label": "Beard Style"
+        },
+        {
+          "field": 0,
+          "count": 14,
+          "factor": 14,
+          "label": "Gem Color"
+        },
+        {
+          "field": 3,
+          "count": 14,
+          "factor": 14,
+          "label": "Eye Color"
+        },
+        {
+          "field": 1,
+          "count": 4,
+          "factor": 10,
+          "label": "Eyesight"
+        },
+        {
+          "field": 1,
+          "count": 2,
+          "factor": 40,
+          "label": "Eyebrows"
+        },
+        {
+          "field": 5,
+          "count": 2,
+          "factor": 25,
+          "label": "Belt"
+        },
+        {
+          "field": 2,
+          "count": 5,
+          "factor": 11,
+          "label": "Right Shoulder"
+        },
+        {
+          "field": 4,
+          "count": 5,
+          "factor": 11,
+          "label": "Left Shoulder"
+        },
+        {
+          "field": 2,
+          "count": 3,
+          "factor": 55,
+          "label": "Torso"
+        },
+        {
+          "field": 5,
+          "count": 5,
+          "factor": 1,
+          "label": "Arms"
+        },
+        {
+          "field": 4,
+          "count": 3,
+          "factor": 55,
+          "label": "Legs"
+        },
+        {
+          "field": 5,
+          "count": 5,
+          "factor": 5,
+          "label": "Hands"
+        }
+      ],
+      "1": [
+        {
+          "field": 0,
+          "count": 14,
+          "factor": 1,
+          "label": "Skin Color"
+        },
+        {
+          "field": 1,
+          "count": 10,
+          "factor": 1,
+          "label": "Face"
+        },
+        {
+          "field": 2,
+          "count": 11,
+          "factor": 1,
+          "label": "Hair Style"
+        },
+        {
+          "field": 3,
+          "count": 14,
+          "factor": 1,
+          "label": "Hair Color"
+        },
+        {
+          "field": 4,
+          "count": 11,
+          "factor": 1,
+          "label": "Beard Style"
+        },
+        {
+          "field": 0,
+          "count": 14,
+          "factor": 14,
+          "label": "Gem Color"
+        },
+        {
+          "field": 3,
+          "count": 14,
+          "factor": 14,
+          "label": "Eye Color"
+        },
+        {
+          "field": 1,
+          "count": 4,
+          "factor": 10,
+          "label": "Eyesight"
+        },
+        {
+          "field": 1,
+          "count": 2,
+          "factor": 40,
+          "label": "Eyebrows"
+        },
+        {
+          "field": 5,
+          "count": 2,
+          "factor": 16,
+          "label": "Belt"
+        },
+        {
+          "field": 2,
+          "count": 5,
+          "factor": 11,
+          "label": "Right Shoulder"
+        },
+        {
+          "field": 4,
+          "count": 5,
+          "factor": 11,
+          "label": "Left Shoulder"
+        },
+        {
+          "field": 2,
+          "count": 3,
+          "factor": 55,
+          "label": "Torso"
+        },
+        {
+          "field": 5,
+          "count": 4,
+          "factor": 1,
+          "label": "Arms"
+        },
+        {
+          "field": 4,
+          "count": 3,
+          "factor": 55,
+          "label": "Legs"
+        },
+        {
+          "field": 5,
+          "count": 4,
+          "factor": 4,
+          "label": "Hands"
+        }
+      ]
+    },
+    "70": {
+      "0": [
+        {
+          "field": 2,
+          "count": 18,
+          "factor": 1,
+          "label": "Hair Style"
+        },
+        {
+          "field": 2,
+          "count": 14,
+          "factor": 18,
+          "label": "Eyebrows"
+        },
+        {
+          "field": 7,
+          "count": 4,
+          "factor": 54,
+          "label": "Tusk"
+        },
+        {
+          "field": 5,
+          "count": 13,
+          "factor": 18,
+          "label": "Shoulder Spine"
+        },
+        {
+          "field": 0,
+          "count": 20,
+          "factor": 1,
+          "label": "Skin Color"
+        },
+        {
+          "field": 1,
+          "count": 8,
+          "factor": 1,
+          "label": "Face"
+        },
+        {
+          "field": 3,
+          "count": 30,
+          "factor": 1,
+          "label": "Hair Color"
+        },
+        {
+          "field": 8,
+          "count": 5,
+          "factor": 1,
+          "label": "Face Fur Pattern"
+        },
+        {
+          "field": 4,
+          "count": 18,
+          "factor": 8,
+          "label": "Fur Color"
+        },
+        {
+          "field": 5,
+          "count": 18,
+          "factor": 1,
+          "label": "Shoulder Spine Color"
+        },
+        {
+          "field": 1,
+          "count": 23,
+          "factor": 8,
+          "label": "Hair Highlight Color"
+        },
+        {
+          "field": 6,
+          "count": 10,
+          "factor": 18,
+          "label": "Ears"
+        },
+        {
+          "field": 0,
+          "count": 12,
+          "factor": 20,
+          "label": "Eye Color"
+        },
+        {
+          "field": 8,
+          "count": 2,
+          "factor": 125,
+          "label": "Nose"
+        },
+        {
+          "field": 8,
+          "count": 5,
+          "factor": 5,
+          "label": "Earrings"
+        },
+        {
+          "field": 10,
+          "count": 4,
+          "factor": 5,
+          "label": "Eyesight"
+        },
+        {
+          "field": 9,
+          "count": 2,
+          "factor": 125,
+          "label": "Feet"
+        },
+        {
+          "field": 8,
+          "count": 5,
+          "factor": 25,
+          "label": "Loincloth Color"
+        },
+        {
+          "field": 9,
+          "count": 5,
+          "factor": 1,
+          "label": "Jewelry Color"
+        },
+        {
+          "field": 10,
+          "count": 2,
+          "factor": 80,
+          "label": "Hair Spine Style"
+        },
+        {
+          "field": 6,
+          "count": 18,
+          "factor": 1,
+          "label": "Hair Spine Color"
+        },
+        {
+          "field": 4,
+          "count": 8,
+          "factor": 1,
+          "label": "Beard"
+        },
+        {
+          "field": 9,
+          "count": 5,
+          "factor": 5,
+          "label": "Necklace"
+        },
+        {
+          "field": 7,
+          "count": 9,
+          "factor": 1,
+          "label": "Sideburns"
+        },
+        {
+          "field": 3,
+          "count": 6,
+          "factor": 30,
+          "label": "Moustache"
+        },
+        {
+          "field": 9,
+          "count": 5,
+          "factor": 25,
+          "label": "Body Fur Pattern"
+        },
+        {
+          "field": 7,
+          "count": 6,
+          "factor": 9,
+          "label": "Face Paint"
+        },
+        {
+          "field": 10,
+          "count": 4,
+          "factor": 20,
+          "label": "Body Paint"
+        },
+        {
+          "field": 10,
+          "count": 5,
+          "factor": 1,
+          "label": "Paint Color"
+        }
+      ],
+      "1": [
+        {
+          "field": 2,
+          "count": 18,
+          "factor": 1,
+          "label": "Hair Style"
+        },
+        {
+          "field": 5,
+          "count": 10,
+          "factor": 18,
+          "label": "Ears"
+        },
+        {
+          "field": 8,
+          "count": 2,
+          "factor": 125,
+          "label": "Nose"
+        },
+        {
+          "field": 4,
+          "count": 14,
+          "factor": 1,
+          "label": "Eyebrows"
+        },
+        {
+          "field": 9,
+          "count": 4,
+          "factor": 5,
+          "label": "Tusk"
+        },
+        {
+          "field": 2,
+          "count": 13,
+          "factor": 18,
+          "label": "Shoulder Spine"
+        },
+        {
+          "field": 7,
+          "count": 5,
+          "factor": 6,
+          "label": "Body Fur Pattern"
+        },
+        {
+          "field": 3,
+          "count": 6,
+          "factor": 30,
+          "label": "Face Fur Pattern"
+        },
+        {
+          "field": 0,
+          "count": 12,
+          "factor": 20,
+          "label": "Eye Color"
+        },
+        {
+          "field": 1,
+          "count": 9,
+          "factor": 1,
+          "label": "Face"
+        },
+        {
+          "field": 3,
+          "count": 30,
+          "factor": 1,
+          "label": "Hair Color"
+        },
+        {
+          "field": 0,
+          "count": 20,
+          "factor": 1,
+          "label": "Skin Color"
+        },
+        {
+          "field": 1,
+          "count": 23,
+          "factor": 9,
+          "label": "Hair Highlight Color"
+        },
+        {
+          "field": 7,
+          "count": 5,
+          "factor": 30,
+          "label": "Jewelry"
+        },
+        {
+          "field": 4,
+          "count": 18,
+          "factor": 14,
+          "label": "Shoulder Spine Color"
+        },
+        {
+          "field": 9,
+          "count": 4,
+          "factor": 20,
+          "label": "Eyesight"
+        },
+        {
+          "field": 9,
+          "count": 2,
+          "factor": 80,
+          "label": "Feet"
+        },
+        {
+          "field": 10,
+          "count": 2,
+          "factor": 4,
+          "label": "Hair Spine Style"
+        },
+        {
+          "field": 5,
+          "count": 18,
+          "factor": 1,
+          "label": "Hair Spine Color"
+        },
+        {
+          "field": 6,
+          "count": 9,
+          "factor": 18,
+          "label": "Eyelashes"
+        },
+        {
+          "field": 6,
+          "count": 18,
+          "factor": 1,
+          "label": "Fur Color"
+        },
+        {
+          "field": 10,
+          "count": 2,
+          "factor": 8,
+          "label": "Underclothes Top"
+        },
+        {
+          "field": 8,
+          "count": 5,
+          "factor": 1,
+          "label": "Underclothes Color"
+        },
+        {
+          "field": 8,
+          "count": 5,
+          "factor": 5,
+          "label": "Necklace"
+        },
+        {
+          "field": 8,
+          "count": 5,
+          "factor": 25,
+          "label": "Earrings"
+        },
+        {
+          "field": 7,
+          "count": 6,
+          "factor": 1,
+          "label": "Face Paint"
+        },
+        {
+          "field": 10,
+          "count": 4,
+          "factor": 1,
+          "label": "Body Paint"
+        },
+        {
+          "field": 9,
+          "count": 5,
+          "factor": 1,
+          "label": "Paint Color"
+        }
+      ]
+    },
+    "71": {
+      "0": [
+        {
+          "field": 2,
+          "count": 18,
+          "factor": 1,
+          "label": "Hair Style"
+        },
+        {
+          "field": 2,
+          "count": 14,
+          "factor": 18,
+          "label": "Eyebrows"
+        },
+        {
+          "field": 7,
+          "count": 4,
+          "factor": 54,
+          "label": "Tusk"
+        },
+        {
+          "field": 5,
+          "count": 13,
+          "factor": 18,
+          "label": "Shoulder Spine"
+        },
+        {
+          "field": 0,
+          "count": 20,
+          "factor": 1,
+          "label": "Skin Color"
+        },
+        {
+          "field": 1,
+          "count": 8,
+          "factor": 1,
+          "label": "Face"
+        },
+        {
+          "field": 3,
+          "count": 30,
+          "factor": 1,
+          "label": "Hair Color"
+        },
+        {
+          "field": 8,
+          "count": 5,
+          "factor": 1,
+          "label": "Face Fur Pattern"
+        },
+        {
+          "field": 4,
+          "count": 18,
+          "factor": 8,
+          "label": "Fur Color"
+        },
+        {
+          "field": 5,
+          "count": 18,
+          "factor": 1,
+          "label": "Shoulder Spine Color"
+        },
+        {
+          "field": 1,
+          "count": 23,
+          "factor": 8,
+          "label": "Hair Highlight Color"
+        },
+        {
+          "field": 6,
+          "count": 10,
+          "factor": 18,
+          "label": "Ears"
+        },
+        {
+          "field": 0,
+          "count": 12,
+          "factor": 20,
+          "label": "Eye Color"
+        },
+        {
+          "field": 8,
+          "count": 2,
+          "factor": 125,
+          "label": "Nose"
+        },
+        {
+          "field": 8,
+          "count": 5,
+          "factor": 5,
+          "label": "Earrings"
+        },
+        {
+          "field": 10,
+          "count": 4,
+          "factor": 5,
+          "label": "Eyesight"
+        },
+        {
+          "field": 9,
+          "count": 2,
+          "factor": 125,
+          "label": "Feet"
+        },
+        {
+          "field": 8,
+          "count": 5,
+          "factor": 25,
+          "label": "Loincloth Color"
+        },
+        {
+          "field": 9,
+          "count": 5,
+          "factor": 1,
+          "label": "Jewelry Color"
+        },
+        {
+          "field": 10,
+          "count": 2,
+          "factor": 80,
+          "label": "Hair Spine Style"
+        },
+        {
+          "field": 6,
+          "count": 18,
+          "factor": 1,
+          "label": "Hair Spine Color"
+        },
+        {
+          "field": 4,
+          "count": 8,
+          "factor": 1,
+          "label": "Beard"
+        },
+        {
+          "field": 9,
+          "count": 5,
+          "factor": 5,
+          "label": "Necklace"
+        },
+        {
+          "field": 7,
+          "count": 9,
+          "factor": 1,
+          "label": "Sideburns"
+        },
+        {
+          "field": 3,
+          "count": 6,
+          "factor": 30,
+          "label": "Moustache"
+        },
+        {
+          "field": 9,
+          "count": 5,
+          "factor": 25,
+          "label": "Body Fur Pattern"
+        },
+        {
+          "field": 7,
+          "count": 6,
+          "factor": 9,
+          "label": "Face Paint"
+        },
+        {
+          "field": 10,
+          "count": 4,
+          "factor": 20,
+          "label": "Body Paint"
+        },
+        {
+          "field": 10,
+          "count": 5,
+          "factor": 1,
+          "label": "Paint Color"
+        }
+      ],
+      "1": [
+        {
+          "field": 2,
+          "count": 18,
+          "factor": 1,
+          "label": "Hair Style"
+        },
+        {
+          "field": 5,
+          "count": 10,
+          "factor": 18,
+          "label": "Ears"
+        },
+        {
+          "field": 8,
+          "count": 2,
+          "factor": 125,
+          "label": "Nose"
+        },
+        {
+          "field": 4,
+          "count": 14,
+          "factor": 1,
+          "label": "Eyebrows"
+        },
+        {
+          "field": 9,
+          "count": 4,
+          "factor": 5,
+          "label": "Tusk"
+        },
+        {
+          "field": 2,
+          "count": 13,
+          "factor": 18,
+          "label": "Shoulder Spine"
+        },
+        {
+          "field": 7,
+          "count": 5,
+          "factor": 6,
+          "label": "Body Fur Pattern"
+        },
+        {
+          "field": 3,
+          "count": 6,
+          "factor": 30,
+          "label": "Face Fur Pattern"
+        },
+        {
+          "field": 0,
+          "count": 12,
+          "factor": 20,
+          "label": "Eye Color"
+        },
+        {
+          "field": 1,
+          "count": 9,
+          "factor": 1,
+          "label": "Face"
+        },
+        {
+          "field": 3,
+          "count": 30,
+          "factor": 1,
+          "label": "Hair Color"
+        },
+        {
+          "field": 0,
+          "count": 20,
+          "factor": 1,
+          "label": "Skin Color"
+        },
+        {
+          "field": 1,
+          "count": 23,
+          "factor": 9,
+          "label": "Hair Highlight Color"
+        },
+        {
+          "field": 7,
+          "count": 5,
+          "factor": 30,
+          "label": "Jewelry"
+        },
+        {
+          "field": 4,
+          "count": 18,
+          "factor": 14,
+          "label": "Shoulder Spine Color"
+        },
+        {
+          "field": 9,
+          "count": 4,
+          "factor": 20,
+          "label": "Eyesight"
+        },
+        {
+          "field": 9,
+          "count": 2,
+          "factor": 80,
+          "label": "Feet"
+        },
+        {
+          "field": 10,
+          "count": 2,
+          "factor": 4,
+          "label": "Hair Spine Style"
+        },
+        {
+          "field": 5,
+          "count": 18,
+          "factor": 1,
+          "label": "Hair Spine Color"
+        },
+        {
+          "field": 6,
+          "count": 9,
+          "factor": 18,
+          "label": "Eyelashes"
+        },
+        {
+          "field": 6,
+          "count": 18,
+          "factor": 1,
+          "label": "Fur Color"
+        },
+        {
+          "field": 10,
+          "count": 2,
+          "factor": 8,
+          "label": "Underclothes Top"
+        },
+        {
+          "field": 8,
+          "count": 5,
+          "factor": 1,
+          "label": "Underclothes Color"
+        },
+        {
+          "field": 8,
+          "count": 5,
+          "factor": 5,
+          "label": "Necklace"
+        },
+        {
+          "field": 8,
+          "count": 5,
+          "factor": 25,
+          "label": "Earrings"
+        },
+        {
+          "field": 7,
+          "count": 6,
+          "factor": 1,
+          "label": "Face Paint"
+        },
+        {
+          "field": 10,
+          "count": 4,
+          "factor": 1,
+          "label": "Body Paint"
+        },
+        {
+          "field": 9,
+          "count": 5,
+          "factor": 1,
+          "label": "Paint Color"
+        }
+      ]
+    },
+    "74": {
+      "0": [
+        {
+          "field": 1,
+          "count": 6,
+          "factor": 1,
+          "label": "Face"
+        },
+        {
+          "field": 0,
+          "count": 8,
+          "factor": 1,
+          "label": "Fur Color"
+        },
+        {
+          "field": 4,
+          "count": 1,
+          "factor": 1,
+          "label": "Hair Style"
+        },
+        {
+          "field": 2,
+          "count": 6,
+          "factor": 1,
+          "label": "Ears"
+        },
+        {
+          "field": 1,
+          "count": 6,
+          "factor": 6,
+          "label": "Snout"
+        },
+        {
+          "field": 3,
+          "count": 33,
+          "factor": 1,
+          "label": "Eye Color"
+        },
+        {
+          "field": 3,
+          "count": 2,
+          "factor": 33,
+          "label": "Earrings"
+        },
+        {
+          "field": 0,
+          "count": 3,
+          "factor": 8,
+          "label": "Pattern"
+        },
+        {
+          "field": 2,
+          "count": 4,
+          "factor": 6,
+          "label": "Eyesight"
+        },
+        {
+          "field": 4,
+          "count": 3,
+          "factor": 1,
+          "label": "Eye Style"
+        }
+      ],
+      "1": [
+        {
+          "field": 1,
+          "count": 6,
+          "factor": 1,
+          "label": "Face"
+        },
+        {
+          "field": 0,
+          "count": 8,
+          "factor": 1,
+          "label": "Fur Color"
+        },
+        {
+          "field": 4,
+          "count": 1,
+          "factor": 1,
+          "label": "Hair Style"
+        },
+        {
+          "field": 2,
+          "count": 8,
+          "factor": 1,
+          "label": "Ears"
+        },
+        {
+          "field": 0,
+          "count": 3,
+          "factor": 8,
+          "label": "Pattern"
+        },
+        {
+          "field": 1,
+          "count": 6,
+          "factor": 6,
+          "label": "Snout"
+        },
+        {
+          "field": 3,
+          "count": 33,
+          "factor": 1,
+          "label": "Eye Color"
+        },
+        {
+          "field": 3,
+          "count": 2,
+          "factor": 33,
+          "label": "Earrings"
+        },
+        {
+          "field": 2,
+          "count": 4,
+          "factor": 8,
+          "label": "Eyesight"
+        },
+        {
+          "field": 4,
+          "count": 3,
+          "factor": 1,
+          "label": "Eye Style"
+        }
+      ]
+    },
+    "75": {
+      "0": [
+        {
+          "field": 0,
+          "count": 16,
+          "factor": 1,
+          "label": "Skin Color"
+        },
+        {
+          "field": 1,
+          "count": 4,
+          "factor": 1,
+          "label": "Head Style"
+        },
+        {
+          "field": 2,
+          "count": 8,
+          "factor": 1,
+          "label": "Facial Hair"
+        }
+      ],
+      "1": [
+        {
+          "field": 0,
+          "count": 16,
+          "factor": 1,
+          "label": "Skin Color"
+        },
+        {
+          "field": 1,
+          "count": 8,
+          "factor": 1,
+          "label": "Head Style"
+        }
+      ]
+    },
+    "82": {
+      "0": [
+        {
+          "field": 0,
+          "count": 5,
+          "factor": 1,
+          "label": "Skin"
+        },
+        {
+          "field": 2,
+          "count": 4,
+          "factor": 1,
+          "label": "Hair style"
+        },
+        {
+          "field": 3,
+          "count": 4,
+          "factor": 1,
+          "label": "Hair color"
+        }
+      ],
+      "1": []
+    },
+    "83": {
+      "0": [
+        {
+          "field": 0,
+          "count": 10,
+          "factor": 1,
+          "label": "Fur Color"
+        },
+        {
+          "field": 1,
+          "count": 6,
+          "factor": 1,
+          "label": "Mane"
+        },
+        {
+          "field": 1,
+          "count": 3,
+          "factor": 6,
+          "label": "Beard"
+        },
+        {
+          "field": 1,
+          "count": 3,
+          "factor": 18,
+          "label": "Ears"
+        },
+        {
+          "field": 0,
+          "count": 3,
+          "factor": 10,
+          "label": "Eyes"
+        },
+        {
+          "field": 2,
+          "count": 3,
+          "factor": 1,
+          "label": "Outfit Color"
+        },
+        {
+          "field": 2,
+          "count": 4,
+          "factor": 3,
+          "label": "Chest Sling"
+        },
+        {
+          "field": 2,
+          "count": 5,
+          "factor": 12,
+          "label": "Cuffs"
+        },
+        {
+          "field": 3,
+          "count": 2,
+          "factor": 1,
+          "label": "Waist"
+        },
+        {
+          "field": 3,
+          "count": 2,
+          "factor": 2,
+          "label": "Loincloth"
+        },
+        {
+          "field": 0,
+          "count": 4,
+          "factor": 30,
+          "label": "Tail"
+        },
+        {
+          "field": 3,
+          "count": 2,
+          "factor": 4,
+          "label": "Leg Wraps"
+        },
+        {
+          "field": 3,
+          "count": 3,
+          "factor": 8,
+          "label": "Pauldrons"
+        },
+        {
+          "field": 3,
+          "count": 2,
+          "factor": 24,
+          "label": "Belt Strap"
+        },
+        {
+          "field": 4,
+          "count": 3,
+          "factor": 1,
+          "label": "Trousers"
+        }
+      ]
+    },
+    "87": {
+      "0": [
+        {
+          "field": 0,
+          "count": 9,
+          "factor": 1,
+          "label": "Skin Color"
+        }
+      ]
+    },
+    "88": {
+      "0": [
+        {
+          "field": 0,
+          "count": 7,
+          "factor": 1,
+          "label": "Skin Color"
+        }
+      ],
+      "1": [
+        {
+          "field": 0,
+          "count": 8,
+          "factor": 1,
+          "label": "Skin Color"
+        }
+      ]
+    },
+    "90": {
+      "0": [
+        {
+          "field": 0,
+          "count": 6,
+          "factor": 1,
+          "label": "Skin Color"
+        },
+        {
+          "field": 1,
+          "count": 8,
+          "factor": 1,
+          "label": "Hair Color"
+        }
+      ]
+    },
+    "97": {
+      "0": [
+        {
+          "field": 0,
+          "count": 4,
+          "factor": 1,
+          "label": "Skin"
+        },
+        {
+          "field": 3,
+          "count": 3,
+          "factor": 1,
+          "label": "Hair color"
+        }
+      ]
+    },
+    "98": {
+      "0": [
+        {
+          "field": 0,
+          "count": 17,
+          "factor": 1,
+          "label": "Skin"
+        },
+        {
+          "field": 1,
+          "count": 4,
+          "factor": 1,
+          "label": "Face"
+        },
+        {
+          "field": 2,
+          "count": 6,
+          "factor": 1,
+          "label": "Hair style"
+        },
+        {
+          "field": 3,
+          "count": 76,
+          "factor": 1,
+          "label": "Hair color"
+        }
+      ]
+    },
+    "99": {
+      "0": [
+        {
+          "field": 0,
+          "count": 7,
+          "factor": 1,
+          "label": "Skin"
+        },
+        {
+          "field": 2,
+          "count": 5,
+          "factor": 1,
+          "label": "Hair style"
+        },
+        {
+          "field": 3,
+          "count": 7,
+          "factor": 1,
+          "label": "Hair color"
+        }
+      ],
+      "1": [
+        {
+          "field": 0,
+          "count": 16,
+          "factor": 1,
+          "label": "Skin"
+        },
+        {
+          "field": 3,
+          "count": 25,
+          "factor": 1,
+          "label": "Hair color"
+        }
+      ]
+    },
+    "100": {
+      "0": [
+        {
+          "field": 0,
+          "count": 17,
+          "factor": 1,
+          "label": "Skin"
+        },
+        {
+          "field": 1,
+          "count": 4,
+          "factor": 1,
+          "label": "Face"
+        },
+        {
+          "field": 2,
+          "count": 6,
+          "factor": 1,
+          "label": "Hair style"
+        },
+        {
+          "field": 3,
+          "count": 76,
+          "factor": 1,
+          "label": "Hair color"
+        }
+      ]
+    },
+    "101": {
+      "0": [
+        {
+          "field": 0,
+          "count": 7,
+          "factor": 1,
+          "label": "Skin / Body Palette"
+        },
+        {
+          "field": 2,
+          "count": 8,
+          "factor": 1,
+          "label": "Accessory Palette"
+        },
+        {
+          "field": 3,
+          "count": 7,
+          "factor": 1,
+          "label": "Hair Color"
+        },
+        {
+          "field": 4,
+          "count": 8,
+          "factor": 1,
+          "label": "Hair Style"
+        },
+        {
+          "field": 4,
+          "count": 4,
+          "factor": 8,
+          "label": "Facial Hair"
+        }
+      ],
+      "1": [
+        {
+          "field": 0,
+          "count": 6,
+          "factor": 1,
+          "label": "Skin / Body Palette"
+        },
+        {
+          "field": 2,
+          "count": 6,
+          "factor": 1,
+          "label": "Accessory Palette"
+        },
+        {
+          "field": 3,
+          "count": 6,
+          "factor": 1,
+          "label": "Hair Color"
+        },
+        {
+          "field": 4,
+          "count": 8,
+          "factor": 1,
+          "label": "Hair Style"
+        },
+        {
+          "field": 4,
+          "count": 5,
+          "factor": 8,
+          "label": "Earrings"
+        }
+      ]
+    },
+    "102": {
+      "0": [
+        {
+          "field": 0,
+          "count": 16,
+          "factor": 1,
+          "label": "Skin Color"
+        },
+        {
+          "field": 1,
+          "count": 4,
+          "factor": 1,
+          "label": "Head Style"
+        },
+        {
+          "field": 2,
+          "count": 8,
+          "factor": 1,
+          "label": "Facial Hair"
+        }
+      ],
+      "1": [
+        {
+          "field": 0,
+          "count": 16,
+          "factor": 1,
+          "label": "Skin Color"
+        },
+        {
+          "field": 1,
+          "count": 8,
+          "factor": 1,
+          "label": "Head Style"
+        }
+      ]
+    },
+    "104": {
+      "0": [
+        {
+          "field": 0,
+          "count": 35,
+          "factor": 1,
+          "label": "Slime Color"
+        }
+      ]
+    },
+    "106": {
+      "0": [
+        {
+          "field": 0,
+          "count": 8,
+          "factor": 1,
+          "label": "Carapace Color"
+        },
+        {
+          "field": 1,
+          "count": 6,
+          "factor": 1,
+          "label": "Antennae"
+        }
+      ]
+    },
+    "107": {
+      "0": [
+        {
+          "field": 0,
+          "count": 3,
+          "factor": 1,
+          "label": "Body Palette"
+        },
+        {
+          "field": 2,
+          "count": 3,
+          "factor": 1,
+          "label": "Armor Palette"
+        },
+        {
+          "field": 3,
+          "count": 4,
+          "factor": 1,
+          "label": "Wing Palette"
+        },
+        {
+          "field": 3,
+          "count": 3,
+          "factor": 4,
+          "label": "Hair Palette"
+        },
+        {
+          "field": 1,
+          "count": 3,
+          "factor": 1,
+          "label": "Hair Style"
+        }
+      ],
+      "1": [
+        {
+          "field": 0,
+          "count": 2,
+          "factor": 1,
+          "label": "Body Palette"
+        },
+        {
+          "field": 2,
+          "count": 2,
+          "factor": 1,
+          "label": "Armor Palette"
+        },
+        {
+          "field": 3,
+          "count": 4,
+          "factor": 1,
+          "label": "Wing Palette"
+        },
+        {
+          "field": 3,
+          "count": 2,
+          "factor": 4,
+          "label": "Hair Palette"
+        },
+        {
+          "field": 1,
+          "count": 4,
+          "factor": 1,
+          "label": "Hair Style"
+        }
+      ]
+    },
+    "109": {
+      "0": [
+        {
+          "field": 0,
+          "count": 8,
+          "factor": 1,
+          "label": "Skin Color"
+        }
+      ]
+    },
+    "110": {
+      "0": [
+        {
+          "field": 0,
+          "count": 8,
+          "factor": 1,
+          "label": "Fur Color"
+        },
+        {
+          "field": 1,
+          "count": 3,
+          "factor": 1,
+          "label": "Horn Style"
+        },
+        {
+          "field": 2,
+          "count": 4,
+          "factor": 1,
+          "label": "Hair Style"
+        }
+      ]
+    },
+    "112": {
+      "0": [
+        {
+          "field": 0,
+          "count": 18,
+          "factor": 1,
+          "label": "Fur Color"
+        },
+        {
+          "field": 1,
+          "count": 11,
+          "factor": 1,
+          "label": "Face Marking"
+        }
+      ]
+    }
+  }
+}

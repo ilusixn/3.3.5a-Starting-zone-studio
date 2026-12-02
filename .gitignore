@@ -1,0 +1,10 @@
+node_modules/
+frontend/dist/
+frontend/node_modules/
+/data/
+__pycache__/
+.pytest_cache/
+*.pyc
+.venv/
+*.sqlite
+.DS_Store
