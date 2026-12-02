@@ -296,7 +296,10 @@ def _client(project: Project):
 def _server(project: Project):
     if project.map.map_id is None:
         return "failed", ["Server spawn SQL is withheld until a map id is set."]
-    return "warning", ["Server SQL can be generated. It has not been applied to a database in this studio session."]
+    return "warning", [
+        "Server SQL can be generated. The statements were applied to the AzerothCore master table definitions on a disposable MariaDB, and the rollback removed only the inserted ids. "
+        "They have not been applied to your world database."
+    ]
 
 
 def _gameplay(project: Project):

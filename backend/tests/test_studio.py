@@ -82,6 +82,7 @@ def test_adt_wdt_wdl_roundtrip():
     offset, size, flags, _pad = struct.unpack_from("<IIII", mcin, (5 * 16 + 4) * 16)
     assert flags == 0
     assert blob[offset:offset + 4][::-1] == b"MCNK"
+    assert b"ESCM" in blob[offset:offset + size]
     assert size == struct.unpack_from("<I", blob, offset + 4)[0] + 8
     mhdr = tags[1][1]
     mcin_rel = struct.unpack_from("<I", mhdr, 4)[0]
@@ -188,6 +189,8 @@ def test_pipeline_without_catalog_refuses_enemies(tmp_path: Path):
     assert by_gate["client_export"] == "manual_review"
     files = build(project)
     assert "INSERT INTO quest_template" in files["world.sql"]
+    assert "9960001, 0, 1, 1, 1, 0," in files["world.sql"]
+    assert "DELETE FROM playercreateinfo WHERE race = 75 AND class = 1;" in files["world.sql"]
     start = next(region for region in project.layout.regions if region.id == "start")
     z, _wet = sample(project.terrain, start.x, start.y)
     wx, wy, wz = design_to_world(start.x, start.y, z)

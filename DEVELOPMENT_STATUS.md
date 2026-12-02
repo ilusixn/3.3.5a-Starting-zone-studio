@@ -8,7 +8,7 @@
 
 ## In progress
 
-The structural ADT writer includes MCIN and world-space chunk positions. The client folder also gets a Map.dbc row and AreaTable rows. A 12340 client still has not loaded any of it.
+The structural ADT writer includes MCIN, an empty MCSE, and world-space chunk positions. The client folder also gets a Map.dbc row and AreaTable rows. `world.sql` applies to the AzerothCore master table definitions. A 12340 client still has not loaded any of it, and worldserver has not booted it.
 
 ## Broken
 
@@ -18,7 +18,7 @@ No known failing test in `backend/tests`. The structural map writer is unproven 
 
 - Python unit tests listed above.
 - Frontend `tsc -b` succeeded.
-- No MySQL server was contacted.
+- The generated `world.sql` was applied twice to the AzerothCore master CREATE TABLE statements on MariaDB 10.11, then rolled back. Quest integer columns, the create-info primary key, and the outfit-base clone all survived that.
 - No WoW client was launched.
 
 ## Not tested
@@ -26,7 +26,7 @@ No known failing test in `backend/tests`. The structural map writer is unproven 
 - Client acceptance of ADT/WDT/WDL.
 - Mirror-image or baked NPC display on a normal 3.3.5 client.
 - SmartAI follow and teleport in a running worldserver.
-- `playercreateinfo` for a custom race id, including ids above 31.
+- worldserver accepting `playercreateinfo` for a race id above 31. The row for race 75 does insert. Ids above 255 do not fit the tinyint column.
 - MPQ read beyond the 4-byte header.
 - ChrRaces name extraction against a real 12340 DBC file. The reader refuses any record that is not 264 bytes; a real file has not been supplied.
 

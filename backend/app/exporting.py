@@ -367,10 +367,11 @@ def _quest(project, quest, starter, ender) -> str:
     count = quest.required_count if creature else 0
     cols = list(AC_COLUMNS["quest_template"])
     require_columns("quest_template", cols)
-    values = {col: "0" for col in cols}
-    for col in cols:
-        if col.startswith(("Log", "Quest", "Area", "Objective")):
-            values[col] = "''"
+    text_columns = {
+        "LogTitle", "LogDescription", "QuestDescription", "AreaDescription",
+        "QuestCompletionLog", "ObjectiveText1", "ObjectiveText2", "ObjectiveText3", "ObjectiveText4",
+    }
+    values = {col: "''" if col in text_columns else "0" for col in cols}
     values.update({
         "ID": str(quest.entry),
         "QuestType": "0",
@@ -457,11 +458,25 @@ def _createinfo(project) -> str:
     start = next((r for r in project.layout.regions if r.id == "start"), None)
     if start is None:
         return "-- playercreateinfo omitted: no start region."
+    race_id = int(project.race.race_id)
+    map_id = int(project.map.map_id)
+    if race_id <= 11:
+        return (
+            "-- playercreateinfo omitted. Races 1 through 11 already have a stock warrior start, "
+            "and the primary key is race plus class, so a new row would replace it."
+        )
+    if race_id > 255 or map_id > 65535:
+        return (
+            "-- playercreateinfo omitted. AzerothCore master stores race as tinyint unsigned "
+            "and map as smallint unsigned."
+        )
     cols = list(AC_COLUMNS["playercreateinfo"])
     require_columns("playercreateinfo", cols)
     from .terrain import sample
     z, _ = sample(project.terrain, start.x, start.y)
     wx, wy, wz = design_to_world(start.x, start.y, z)
+    # The primary key is race+class. Re-applying the file has to remove the previous row first.
+    delete = f"DELETE FROM playercreateinfo WHERE race = {race_id} AND class = 1;"
     values = {
         "race": str(project.race.race_id),
         "class": "1",
@@ -476,7 +491,8 @@ def _createinfo(project) -> str:
     return (
         f"-- One warrior (class 1) create-info row. Other classes are omitted until you list ones that exist on 3.3.5.\n"
         f"-- Destination city {city_note} is a quest teleport, not this row.\n"
-        + sql
+        f"-- race is a tinyint on AzerothCore master, so ids above 255 cannot be written.\n"
+        + delete + "\n" + sql
     )
 
 
@@ -506,11 +522,9 @@ def _rollback(creatures, quests, guids, paths, project) -> str:
     lines = ["-- Deletes the rows inserted by world.sql. Does not touch any other id.", _deletes(creatures, quests, guids, paths)]
     if paths:
         lines.append(f"DELETE FROM waypoint_data WHERE id IN ({_in(paths)});")
-    if project.race.race_id and project.map.map_id and project.map.zone_id:
-        lines.append(
-            "DELETE FROM playercreateinfo WHERE race = "
-            f"{project.race.race_id} AND class = 1 AND map = {project.map.map_id} AND zone = {project.map.zone_id};"
-        )
+    race_id = project.race.race_id
+    if race_id and project.map.map_id and project.map.zone_id and 11 < int(race_id) <= 255 and int(project.map.map_id) <= 65535:
+        lines.append(f"DELETE FROM playercreateinfo WHERE race = {int(race_id)} AND class = 1;")
     return "\n".join(lines) + "\n"
 
 

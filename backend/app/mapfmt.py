@@ -301,14 +301,17 @@ def _mcnk(tile_x: int, tile_y: int, index_x: int, index_y: int, z: float, area_i
     )
     header += struct.pack("<II", area_id, 0)
     header += struct.pack("<HH", 0, 0)  # holes, unknown
+    mcse = chunk("MCSE", b"")
+    ofs_sound = base + len(mcvt) + len(mcnr) + len(mcly)
     header += pred + noeffect
-    header += struct.pack("<IIII", 0, 0, 0, 0)  # sound, liquid
+    # Empty MCSE so ofsSndEmitters points at a real chunk. Count stays 0.
+    header += struct.pack("<IIII", ofs_sound, 0, 0, 0)
     px, py, pz = chunk_file_position(tile_x, tile_y, index_x, index_y, z)
     header += struct.pack("<fff", px, py, pz)
     header += struct.pack("<III", 0, 0, 0)  # ofsMCCV, ofsMCLV, pad
     if len(header) != 128:
         raise RuntimeError(f"MCNK header packed to {len(header)} bytes")
-    body = header + mcvt + mcnr + mcly
+    body = header + mcvt + mcnr + mcly + mcse
     return chunk("MCNK", body)
 
 
