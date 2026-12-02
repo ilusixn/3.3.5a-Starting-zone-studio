@@ -8,7 +8,7 @@
 
 ## In progress
 
-Nothing is mid-edit. The next session should start from the client-load gap in `ROADMAP.md`.
+The structural ADT writer now includes MCIN and world-space chunk positions, and the SQL export uses those axes. A 12340 client still has not loaded a tile.
 
 ## Broken
 

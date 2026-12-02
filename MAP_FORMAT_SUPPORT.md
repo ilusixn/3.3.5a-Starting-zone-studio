@@ -2,7 +2,7 @@
 
 | Format | Read | Write | Client verified |
 | --- | --- | --- | --- |
-| ADT v18 | MVER, MTEX, MDDF size, MODF size, MCNK header, MCVT | One texture layer, flat relative MCVT, height in the MCNK header | No |
+| ADT v18 | MVER, MTEX, MDDF size, MODF size, MCNK header, MCVT | MHDR points at MCIN and MTEX. MCIN lists all 256 MCNKs. Height is the middle position float. Horizontal position is the 3.3.5 world corner of the chunk | No |
 | WDT v18 | MPHD global-WMO bit, MAIN flags | MAIN bit 0 for listed tiles | No |
 | WDL | MAOF occupancy, first MARE sample | One constant MARE per tile | No |
 | DBC WDBC | ChrRaces only at 264 bytes / 66 fields. CharSections only at 40 bytes / 10 fields | No | No |
@@ -11,7 +11,7 @@
 | Noggit project | Files kept and typed by extension | No | No |
 | Images, text, unknown | Listed, copied, not discarded | No | n/a |
 
-The ADT writer packs a 128-byte MCNK header and raises if that length changes. Offsets are relative to the MCNK magic. MHDR offsets are distances from the MHDR data, which is one of the public conventions. The reader scans magics and does not depend on MHDR.
+The ADT writer packs a 128-byte MCNK header and raises if that length changes. Sub-chunk offsets are relative to the MCNK magic. MHDR offsets are distances from the first byte of the MHDR data, which is the offset the client uses. MCIN offsets are absolute file positions, and each size includes the 8-byte chunk header, matching the noggit save path. The reader still scans magics, so it can open a tile whose MHDR is empty. Spawn SQL uses the same axes: design (0, 0) is the northwest corner of tile 0,0.
 
 A synthetic terrain grid is a design surface. The ADT exported from it is the same structural writer. `client_playable` stays false until a 12340 client has loaded the files, which has not happened.
 

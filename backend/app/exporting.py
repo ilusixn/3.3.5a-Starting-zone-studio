@@ -25,7 +25,7 @@ from .constants import (
     SMART_TARGET_ACTION_INVOKER,
     UNIT_FLAG2_MIRROR_IMAGE,
 )
-from .mapfmt import write_flat_adt, write_wdl_from_heights, write_wdt
+from .mapfmt import design_to_world, write_flat_adt, write_wdl_from_heights, write_wdt
 from .schemas_ac import AC_COLUMNS, require_columns
 from .wzsp import Project
 
@@ -152,7 +152,9 @@ def write_client(project: Project, folder: Path) -> list[str]:
     note = folder / "CLIENT_README.txt"
     note.write_text(
         "These ADT, WDT and WDL files were written by World Zone Studio's structural writer.\n"
-        "They round-trip through this application's reader. No 3.3.5.12340 client has loaded them.\n"
+        "Each ADT has an MCIN table whose offsets point at the 256 MCNK chunks, and each chunk\n"
+        "stores its height in the middle position float. No 3.3.5.12340 client has loaded them.\n"
+        "SQL spawns use the same world axes: design (0, 0) is the northwest corner of tile 0,0.\n"
         "They are not an MPQ patch. Custom race models, DBC edits and baked displays are separate\n"
         "and are not generated here.\n"
         f"Map directory name: {name}. This name is not a map id. Map.dbc still has to list the id you set.\n",
@@ -169,6 +171,8 @@ def _header(project: Project) -> str:
         "-- Apply this file to a copy of the world database. Do not point it at a live realm.",
         "-- AllowableRaces is written as 0. A 32-bit mask cannot select race ids above 31.",
         "-- Confirm on your core that 0 means the quest is not race-masked.",
+        "-- Spawn coordinates are world space. Design (0, 0) is the northwest corner of tile 0,0.",
+        "-- +design x is south, +design y is east. Capital teleports are already game_tele world coordinates.",
         "SET NAMES utf8mb4;",
     ])
 
@@ -300,10 +304,11 @@ def _creature_row(guid, entry, project, x, y, z, orientation, respawn, wander, m
     require_columns("creature", cols)
     zone = project.map.zone_id or 0
     area = project.map.area_id or 0
+    wx, wy, wz = design_to_world(x, y, z)
     values = {
         "guid": guid, "id1": entry, "id2": 0, "id3": 0, "map": project.map.map_id,
         "zoneId": zone, "areaId": area, "spawnMask": 1, "phaseMask": 1, "equipment_id": 0,
-        "position_x": round(x, 4), "position_y": round(y, 4), "position_z": round(z, 4),
+        "position_x": round(wx, 4), "position_y": round(wy, 4), "position_z": round(wz, 4),
         "orientation": round(orientation, 4), "spawntimesecs": int(respawn),
         "wander_distance": wander, "currentwaypoint": 0, "curhealth": 1, "curmana": 0,
         "MovementType": movement, "npcflag": npcflag, "unit_flags": 0, "dynamicflags": 0,
@@ -325,7 +330,8 @@ def _waypoints(path_id: int, patrol, z: float) -> str:
     rows = []
     for index, (x, y) in enumerate(patrol.points, start=1):
         delay = patrol.pauses[index - 1] if index - 1 < len(patrol.pauses) else 0
-        values = [str(path_id), str(index), str(round(x, 4)), str(round(y, 4)), str(round(z, 4)), "0", str(int(delay)), "0"]
+        wx, wy, wz = design_to_world(x, y, z)
+        values = [str(path_id), str(index), str(round(wx, 4)), str(round(wy, 4)), str(round(wz, 4)), "0", str(int(delay)), "0"]
         rows.append(_insert("waypoint_data", cols, values))
     return "\n".join(rows)
 
@@ -429,20 +435,19 @@ def _createinfo(project) -> str:
         return "-- playercreateinfo omitted: no start region."
     cols = list(AC_COLUMNS["playercreateinfo"])
     require_columns("playercreateinfo", cols)
+    from .terrain import sample
+    z, _ = sample(project.terrain, start.x, start.y)
+    wx, wy, wz = design_to_world(start.x, start.y, z)
     values = {
         "race": str(project.race.race_id),
         "class": "1",
         "map": str(project.map.map_id),
         "zone": str(project.map.zone_id),
-        "position_x": str(round(start.x, 4)),
-        "position_y": str(round(start.y, 4)),
-        "position_z": str(round(start.z if hasattr(start, "z") else 0, 4)),
+        "position_x": str(round(wx, 4)),
+        "position_y": str(round(wy, 4)),
+        "position_z": str(round(wz, 4)),
         "orientation": "0",
     }
-    # Region has no z. Sample is not available here; the landing height is the terrain at start.
-    from .terrain import sample
-    z, _ = sample(project.terrain, start.x, start.y)
-    values["position_z"] = str(round(z, 4))
     sql = _insert("playercreateinfo", cols, [values[c] for c in cols])
     return (
         f"-- One warrior (class 1) create-info row. Other classes are omitted until you list ones that exist on 3.3.5.\n"

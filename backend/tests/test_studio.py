@@ -7,7 +7,20 @@ from app.appearance import encode, load_adapter
 from app.dbc import read_chrraces
 from app.exporting import build
 from app.importer import import_tree
-from app.mapfmt import read_adt, read_wdt, read_wdl, write_flat_adt, write_wdt, write_wdl_from_heights
+from app.mapfmt import (
+    CHUNKSIZE,
+    TILESIZE,
+    ZEROPOINT,
+    design_to_world,
+    iter_chunks,
+    read_adt,
+    read_wdt,
+    read_wdl,
+    write_flat_adt,
+    write_wdt,
+    write_wdl_from_heights,
+)
+from app.terrain import from_adts, sample
 from app.pipeline import appearances, attach_terrain, campaign, check, dressing, enemies, people, propose
 from app.schemas_ac import require_columns
 from app.store import Store
@@ -55,7 +68,27 @@ def test_adt_wdt_wdl_roundtrip():
     assert len(info.chunks) == 256
     center = next(chunk for chunk in info.chunks if chunk.index_x == 4 and chunk.index_y == 5)
     assert center.area_id == 42
-    assert center.center_height == pytest.approx(10 + 5 * 16 + 4)
+    height = 10 + 5 * 16 + 4
+    assert center.center_height == pytest.approx(height)
+    xbase = 1 * TILESIZE + 4 * CHUNKSIZE
+    zbase = 2 * TILESIZE + 5 * CHUNKSIZE
+    assert center.position[0] == pytest.approx(ZEROPOINT - xbase)
+    assert center.position[1] == pytest.approx(height)
+    assert center.position[2] == pytest.approx(ZEROPOINT - zbase)
+    tags = [(tag, body, pos) for tag, body, pos in iter_chunks(blob)]
+    assert [tag for tag, _, _ in tags[:4]] == ["MVER", "MHDR", "MCIN", "MTEX"]
+    mcin = tags[2][1]
+    assert len(mcin) == 256 * 16
+    offset, size, flags, _pad = struct.unpack_from("<IIII", mcin, (5 * 16 + 4) * 16)
+    assert flags == 0
+    assert blob[offset:offset + 4][::-1] == b"MCNK"
+    assert size == struct.unpack_from("<I", blob, offset + 4)[0] + 8
+    mhdr = tags[1][1]
+    mcin_rel = struct.unpack_from("<I", mhdr, 4)[0]
+    assert blob[tags[1][2] + 8 + mcin_rel:tags[1][2] + 12 + mcin_rel][::-1] == b"MCIN"
+    grid = from_adts([info], [(1, 2)])
+    sampled, _wet = sample(grid, xbase, zbase)
+    assert sampled == pytest.approx(height)
     wdt = read_wdt(write_wdt([(3, 4), (1, 0)]), "m.wdt")
     assert (3, 4) in wdt.present
     assert (1, 0) in wdt.present
@@ -119,6 +152,13 @@ def test_pipeline_without_catalog_refuses_enemies(tmp_path: Path):
     assert by_gate["client_export"] == "manual_review"
     files = build(project)
     assert "INSERT INTO quest_template" in files["world.sql"]
+    start = next(region for region in project.layout.regions if region.id == "start")
+    z, _wet = sample(project.terrain, start.x, start.y)
+    wx, wy, wz = design_to_world(start.x, start.y, z)
+    assert f"{round(wx, 4)}" in files["world.sql"]
+    assert f"{round(wy, 4)}" in files["world.sql"]
+    assert f"{round(wz, 4)}" in files["world.sql"]
+    assert "1629.85" in files["world.sql"]
     assert "AllowableRaces" in files["world.sql"]
     _assert_sql_columns(files["world.sql"])
     assert "9970001" in files["world.sql"]

@@ -10,21 +10,21 @@ from __future__ import annotations
 import math
 import random
 
-from .mapfmt import AdtInfo
+from .mapfmt import TILESIZE, AdtInfo, design_to_world
 from .wzsp import TerrainGrid
 
-TILE = 533.33333
+TILE = TILESIZE
 
 
 def from_adts(infos: list[AdtInfo], tile_coords: list[tuple[int, int]] | None = None) -> TerrainGrid:
     samples = []
-    for info, coord in zip(infos, tile_coords or [(0, 0)] * len(infos)):
-        tx, ty = coord
+    for info, _coord in zip(infos, tile_coords or [(0, 0)] * len(infos)):
         for chunk in info.chunks:
             if len(chunk.heights) < 81:
                 continue
-            x = tx * TILE + chunk.position[0]
-            y = ty * TILE + chunk.position[1]
+            # File position is world space. Design space is the inverse, so a
+            # tile written here and read back lands on the same grid cells.
+            x, y, _ = design_to_world(chunk.position[0], chunk.position[2], 0.0)
             samples.append((x, y, chunk.center_height, 1 if chunk.has_liquid else 0))
     if not samples:
         return TerrainGrid(source="adt", note="No MCVT heights were found in the imported ADTs.")
@@ -57,7 +57,7 @@ def from_adts(infos: list[AdtInfo], tile_coords: list[tuple[int, int]] | None = 
     return TerrainGrid(
         origin_x=origin_x, origin_y=origin_y, cell=cell, width=width, height=height,
         heights=heights, water=water, source="adt",
-        note="Chunk-center heights from MCVT plus the MCNK position Z. Gaps copy the previous sample.",
+        note="Chunk-center heights from MCVT plus the MCNK height float. Gaps copy the previous sample.",
     )
 
 

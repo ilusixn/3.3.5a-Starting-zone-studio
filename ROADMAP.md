@@ -24,4 +24,4 @@ Not done, and not pretended:
 - Quest XP totals. `QuestXP.dbc` is not in this repository, so the progression gate stays a warning.
 - Creature binding by verified lore. Binding is a name match against the brief you wrote.
 
-Next work, in order: load one generated structural ADT in a 12340 client and record the result; bake one Dev Menu outfit with the existing bake tool and view it on a client that has the race model; apply `world.sql` to a disposable AzerothCore database and fix whatever the core rejects; only then play the 1–10 chain.
+The writer now emits MCIN and world-space chunk positions, and `world.sql` uses those axes. Still not done, and not pretended: a 12340 client load of one generated ADT; a baked Dev Menu outfit viewed on a client that has the race model; `world.sql` applied to a disposable AzerothCore database. Only after those three should anyone play the 1–10 chain.

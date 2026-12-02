@@ -4,14 +4,46 @@ Chunk layout follows the public wowdev.wiki descriptions of the v18 files
 used by client build 12340 (MVER, MPHD, MAIN, MCNK, MCVT, MAOF, MARE).
 Magic bytes are stored reversed, little-endian.
 
-The writer produces tiles this module can read back. It does not claim the
-12340 client will load them. Client acceptance is a separate, unchecked gate.
+The writer produces tiles this module can read back, including the MCIN index
+and the world-space MCNK position the 3.3.5 client is documented to use.
+Client acceptance is a separate, unchecked gate.
 """
 
 from __future__ import annotations
 
 import struct
 from dataclasses import dataclass, field
+
+
+# 3.3.5 tile size used by noggit and the client. The map origin is the center,
+# so tile 0,0's northwest corner sits at (ZEROPOINT, ZEROPOINT).
+TILESIZE = 533.33333
+CHUNKSIZE = TILESIZE / 16
+ZEROPOINT = 32 * TILESIZE
+
+
+def design_to_world(x: float, y: float, z: float) -> tuple[float, float, float]:
+    """Design (0, 0) is the northwest corner of ADT tile 0,0.
+
+    +x goes south and +y goes east, matching increasing tile indexes.
+    World space is the 3.3.5 client space: +x north, +y west, z up.
+    The conversion is its own inverse.
+    """
+    return (ZEROPOINT - x, ZEROPOINT - y, z)
+
+
+def chunk_file_position(tile_x: int, tile_y: int, chunk_x: int, chunk_y: int, height: float) -> tuple[float, float, float]:
+    """MCNK position floats, in the order noggit reads them.
+
+    The first and third floats are world X and world Y of the chunk's
+    minimum corner. The middle float is the height the MCVT offsets sit on.
+    Noggit recomputes the horizontal pair from the tile and chunk index and
+    keeps the middle float as the height.
+    """
+    xbase = tile_x * TILESIZE + chunk_x * CHUNKSIZE
+    zbase = tile_y * TILESIZE + chunk_y * CHUNKSIZE
+    world_x, world_y, _ = design_to_world(xbase, zbase, 0.0)
+    return (world_x, height, world_y)
 
 
 def _magic(tag: str) -> bytes:
@@ -49,8 +81,9 @@ class AdtChunk:
     @property
     def center_height(self) -> float:
         # Outer 9x9 is stored first. Vertex (4, 4) is the chunk center.
+        # The middle position float is the chunk height (noggit header.ypos).
         base = self.heights[4 * 9 + 4] if len(self.heights) >= 81 else 0.0
-        return self.position[2] + base
+        return self.position[1] + base
 
 
 @dataclass
@@ -196,35 +229,43 @@ def write_flat_adt(
     `heights`, when given, is a 16x16 list of chunk-center offsets added to base_z.
     Sub-chunk offsets are relative to the MCNK magic, which is the wowdev rule.
     """
-    parts = [chunk("MVER", struct.pack("<I", 18))]
-    # MHDR is filled after the other chunks exist. Offsets below are absolute
-    # from the start of the file, which is one of the two conventions in the
-    # public notes. The reader does not need them; it scans chunk magics.
-    mhdr_placeholder = len(b"".join(parts))
-    parts.append(chunk("MHDR", b"\x00" * 64))
-    mtex_at = sum(len(p) for p in parts)
-    parts.append(chunk("MTEX", b"\x00"))
-    chunks_at = sum(len(p) for p in parts)
+    mcnks = []
     for y in range(16):
         for x in range(16):
             offset = 0.0
             if heights and y < len(heights) and x < len(heights[y]):
                 offset = float(heights[y][x])
-            parts.append(_mcnk(x, y, base_z + offset, area_id))
-    blob = b"".join(parts)
-    # Record MHDR offsets as distances from the first byte of the MHDR data,
-    # which is magic+size (8) into the MHDR chunk.
-    mhdr_data = mhdr_placeholder + 8
-    flags = 0
-    offsets = [0] * 16
-    # ofsMCIN unused, ofsMTEX, then model chunks unused.
-    offsets[1] = mtex_at - mhdr_data
-    header = struct.pack("<I", flags) + struct.pack("<15I", *offsets[:15])
-    header = header[:64].ljust(64, b"\x00")
-    return blob[: mhdr_placeholder + 8] + header + blob[mhdr_placeholder + 8 + 64 :]
+            mcnks.append(_mcnk(index_x, index_y, x, y, base_z + offset, area_id))
+    mver = chunk("MVER", struct.pack("<I", 18))
+    mtex = chunk("MTEX", b"\x00")
+    # MCIN is 256 records of absolute offset, full chunk size, flags, pad.
+    # The client finds each MCNK through this table. wowdev: offsets in MHDR
+    # are relative to the first byte of the MHDR data.
+    mhdr_data = len(mver) + 8
+    mcin_magic = len(mver) + 8 + 64
+    mtex_magic = mcin_magic + 8 + 256 * 16
+    cursor = mtex_magic + len(mtex)
+    entries = []
+    for blob in mcnks:
+        entries.append(struct.pack("<IIII", cursor, len(blob), 0, 0))
+        cursor += len(blob)
+    mcin = chunk("MCIN", b"".join(entries))
+    # flags, mcin, mtex, mmdx, mmid, mwmo, mwid, mddf, modf, mfbo, mh2o, mtxf,
+    # then mamp (and 3 pad bytes) and three unused uint32s.
+    header = struct.pack(
+        "<12I",
+        0,
+        mcin_magic - mhdr_data,
+        mtex_magic - mhdr_data,
+        0, 0, 0, 0, 0, 0, 0, 0, 0,
+    )
+    header += struct.pack("<4I", 0, 0, 0, 0)
+    if len(header) != 64:
+        raise RuntimeError(f"MHDR packed to {len(header)} bytes")
+    return b"".join([mver, chunk("MHDR", header), mcin, mtex, *mcnks])
 
 
-def _mcnk(index_x: int, index_y: int, z: float, area_id: int) -> bytes:
+def _mcnk(tile_x: int, tile_y: int, index_x: int, index_y: int, z: float, area_id: int) -> bytes:
     # 9x9 outer then 8x8 inner. A flat chunk stores zeros; z lives in the header.
     rel = [0.0] * 145
     mcvt = chunk("MCVT", struct.pack("<145f", *rel))
@@ -262,7 +303,8 @@ def _mcnk(index_x: int, index_y: int, z: float, area_id: int) -> bytes:
     header += struct.pack("<HH", 0, 0)  # holes, unknown
     header += pred + noeffect
     header += struct.pack("<IIII", 0, 0, 0, 0)  # sound, liquid
-    header += struct.pack("<fff", float(index_x) * (533.33333 / 16), float(index_y) * (533.33333 / 16), float(z))
+    px, py, pz = chunk_file_position(tile_x, tile_y, index_x, index_y, z)
+    header += struct.pack("<fff", px, py, pz)
     header += struct.pack("<III", 0, 0, 0)  # ofsMCCV, ofsMCLV, pad
     if len(header) != 128:
         raise RuntimeError(f"MCNK header packed to {len(header)} bytes")

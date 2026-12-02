@@ -11,7 +11,8 @@ PYTHONPATH=backend python3 -m pytest backend/tests -q
 Covered:
 
 - Dev Menu packing for adapter race 75, gender 0, choices 3/1/2 → bytes `[3,1,2,0,0]`, extra 0.
-- ADT height round-trip, WDT tile flags, WDL tile count, and the 128-byte MCNK header (the writer raises otherwise).
+- ADT height round-trip, MCIN offsets, world-space chunk positions, WDT tile flags, WDL tile count, and the 128-byte MCNK header (the writer raises otherwise).
+- Spawn SQL uses world coordinates, and the Orgrimmar teleport stays on the stored game_tele point.
 - ChrRaces reader refusal when the record is not 264 bytes.
 - Snapshot rollback.
 - Importer retention of an unknown extension.
